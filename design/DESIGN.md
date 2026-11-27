@@ -1,27 +1,27 @@
 ---
-name: Pearl Ledger
+name: Paper & Ink
 colors:
-  surface: '#F4F4F5'
+  surface: '#F4F4F1'
   surface-dim: '#DCDCDF'
-  surface-bright: '#FAFAFB'
+  surface-bright: '#FFFFFF'
   surface-container-lowest: '#FFFFFF'
-  surface-container-low: '#F1F1F3'
-  surface-container: '#ECECEE'
-  surface-container-high: '#E6E6E9'
+  surface-container-low: '#FFFFFF'
+  surface-container: '#F2F1EE'
+  surface-container-high: '#EAE9E5'
   surface-container-highest: '#E0E0E3'
-  on-surface: '#1C1C1E'
-  on-surface-variant: '#626267'
-  inverse-surface: '#2A2A2D'
+  on-surface: '#151515'
+  on-surface-variant: '#5C5C58'
+  inverse-surface: '#151515'
   inverse-on-surface: '#F2F2F3'
-  outline: '#A1A1A6'
-  outline-variant: '#DADADD'
-  surface-tint: '#2A2A2D'
-  primary: '#2A2A2D'
+  outline: '#A2A19C'
+  outline-variant: '#E5E4E0'
+  surface-tint: '#151515'
+  primary: '#151515'
   on-primary: '#FFFFFF'
-  primary-container: '#3A3A3D'
+  primary-container: '#2E2E2C'
   on-primary-container: '#F2F2F3'
   inverse-primary: '#C8C8CC'
-  secondary: '#5E5E63'
+  secondary: '#5C5C58'
   on-secondary: '#FFFFFF'
   secondary-container: '#E4E4E7'
   on-secondary-container: '#2A2A2D'
@@ -45,8 +45,8 @@ colors:
   tertiary-fixed-dim: '#D6CBB2'
   on-tertiary-fixed: '#2B2415'
   on-tertiary-fixed-variant: '#5A4E33'
-  background: '#E8E8EA'
-  on-background: '#1C1C1E'
+  background: '#F4F4F1'
+  on-background: '#151515'
   surface-variant: '#E0E0E3'
   positive: '#23784A'
   positive-container: '#DDF0E4'
@@ -58,46 +58,46 @@ colors:
   info-container: '#DFE8F1'
 typography:
   headline-xl:
-    fontFamily: JetBrains Mono
+    fontFamily: Geist
     fontSize: 30px
     fontWeight: '500'
     lineHeight: 38px
     letterSpacing: -0.03em
   headline-xl-mobile:
-    fontFamily: JetBrains Mono
-    fontSize: 22px
-    fontWeight: '500'
-    lineHeight: 28px
+    fontFamily: Geist
+    fontSize: 30px
+    fontWeight: '600'
+    lineHeight: 36px
     letterSpacing: -0.03em
   headline-lg:
-    fontFamily: JetBrains Mono
-    fontSize: 18px
-    fontWeight: '500'
-    lineHeight: 24px
-    letterSpacing: -0.02em
-  headline-md:
-    fontFamily: JetBrains Mono
-    fontSize: 14px
+    fontFamily: Geist
+    fontSize: 24px
     fontWeight: '600'
-    lineHeight: 20px
-    letterSpacing: -0.01em
-  body-lg:
-    fontFamily: JetBrains Mono
-    fontSize: 15px
-    fontWeight: '400'
+    lineHeight: 30px
+    letterSpacing: -0.025em
+  headline-md:
+    fontFamily: Geist
+    fontSize: 16px
+    fontWeight: '600'
     lineHeight: 22px
+    letterSpacing: -0.0125em
+  body-lg:
+    fontFamily: Geist
+    fontSize: 16px
+    fontWeight: '400'
+    lineHeight: 24px
     letterSpacing: 0em
   body-md:
-    fontFamily: JetBrains Mono
-    fontSize: 13px
+    fontFamily: Geist
+    fontSize: 14px
     fontWeight: '400'
-    lineHeight: 19px
+    lineHeight: 20px
     letterSpacing: 0em
   body-sm:
-    fontFamily: JetBrains Mono
-    fontSize: 11px
+    fontFamily: Geist
+    fontSize: 12px
     fontWeight: '400'
-    lineHeight: 15px
+    lineHeight: 16px
     letterSpacing: 0em
   metric-hero:
     fontFamily: JetBrains Mono
@@ -136,16 +136,16 @@ typography:
     lineHeight: 18px
     letterSpacing: 0em
   label-uppercase:
-    fontFamily: JetBrains Mono
+    fontFamily: Geist
     fontSize: 10px
     fontWeight: '600'
     lineHeight: 12px
-    letterSpacing: 0.08em
+    letterSpacing: 0.09em
   label-regular:
-    fontFamily: JetBrains Mono
-    fontSize: 11px
+    fontFamily: Geist
+    fontSize: 12px
     fontWeight: '500'
-    lineHeight: 14px
+    lineHeight: 16px
     letterSpacing: 0em
 rounded:
   sm: 8px
@@ -169,23 +169,23 @@ spacing:
 
 ## Brand & Style
 
-The identity is private banking: a calm, light interface in pearl and silver, closer to a well-made physical object than a trading terminal. It is built for someone who keeps rigorous books but wants the daily experience to feel composed, not clinical.
+The identity is private banking: a calm, light interface in warm paper and near-black ink, closer to a well-made physical object than a trading terminal. It is built for someone who keeps rigorous books but wants the daily experience to feel composed, not clinical.
 
 Visual characteristics:
 - **Tone:** Assured, precise, discreet. Numbers are stated plainly and never dramatised.
-- **Aesthetic:** Quiet luxury: soft pearl surfaces, generous whitespace, rounded modules arranged in a bento grid, and monospaced numerals that read like a carefully kept ledger.
+- **Aesthetic:** Quiet luxury: warm paper surfaces, generous whitespace, flat rounded modules on a hairline, a clean sans (Geist) for words and monospaced numerals that read like a carefully kept ledger.
 - **Value delivery:** Hierarchy comes from tone, type scale and spacing rather than color. Color is reserved for meaning (gain, loss, warning) and always appears small: a delta, a badge, a dot. It is never used as a fill for large areas.
-- **Avoid:** Neon or saturated gradients, emoji, confetti and other gamification, heavy drop shadows, dense uppercase labels, and decorative illustrations inside data areas.
+- **Avoid:** Neon or saturated gradients, glows, emoji, confetti and other gamification, heavy drop shadows, boxes nested inside boxes, dense uppercase labels, and decorative illustrations inside data areas.
 
 ## Colors
 
-The palette is a neutral pearl-gray scale with one charcoal anchor and one restrained champagne accent.
+The palette is a warm paper scale with one near-black ink anchor and one restrained champagne accent.
 
-- **Canvas (`#E8E8EA`):** The soft gray page behind all content, optionally with a very subtle top-to-bottom wash to `#EFEFF1`.
-- **Module surfaces (`#F1F1F3` → `#ECECEE`):** Cards and panels, one step lighter or darker than the canvas, so modules read as gently raised tiles.
-- **Ink (`#1C1C1E`):** Headlines, balances and primary values.
-- **Muted ink (`#626267`):** Labels, captions, axis text and metadata. It meets 4.5:1 contrast on every module surface.
-- **Charcoal anchor (`#2A2A2D`):** The single strong tone: selected navigation tile, primary button, active chart bar, and dark callout pills (e.g. `+12%`). Use it sparingly, as it carries emphasis.
+- **Canvas (`#F4F4F1`):** The warm paper page behind all content.
+- **Module surfaces (`#FFFFFF`, inset `#F2F1EE`):** Cards are white on the paper canvas, edged by a `#E5E4E0` hairline; `#F2F1EE` fills segmented tracks and inset controls.
+- **Ink (`#151515`):** Headlines, balances and primary values.
+- **Muted ink (`#5C5C58`):** Labels, captions, axis text and metadata. It meets 4.5:1 contrast on every module surface.
+- **Ink anchor (`#151515`):** The single strong tone: primary button, selected chip, active chart bar, and dark callout pills (e.g. `+12%`). Use it sparingly, as it carries emphasis.
 - **Champagne accent (`#7A6A47` text / `#EDE6D6` container):** Premium moments only, such as goal milestones, the emergency-fund-complete state and the month-closed seal. No more than one champagne element per screen.
 
 ### Semantic colors (meaning only)
@@ -200,27 +200,27 @@ The palette is a neutral pearl-gray scale with one charcoal anchor and one restr
 - Inflow and outflow amounts in lists stay in ink. Direction is shown by the sign and glyph, not by tinting the whole number.
 
 ### Dark theme
-The same roles mapped to a deep graphite palette. Keep the same restraint; do not invert to pure black.
+The same roles mapped to a near-black palette. Keep the same restraint; do not invert to pure black.
 
 | Token | Dark value |
 |---|---|
-| background | `#0F0F11` |
-| surface-container-low / container / high | `#161618` / `#1C1C1F` / `#232326` |
-| on-surface / on-surface-variant | `#ECECEE` / `#A0A0A6` |
-| outline-variant | `#2C2C30` |
-| primary / on-primary | `#ECECEE` / `#161618` (the anchor inverts to light) |
+| background | `#09090A` |
+| surface-container-low / container / high | `#141416` / `#1C1C1F` / `#202023` |
+| on-surface / on-surface-variant | `#F2F2EF` / `#A6A6A2` |
+| outline-variant | `#26262A` |
+| primary / on-primary | `#F2F2EF` / `#141416` (the anchor inverts to light) |
 | positive / negative / warning | `#5BBF86` / `#E5726B` / `#D9A54A` |
 | tertiary (champagne) | `#CDBB92` |
 
 ## Typography
 
-One family throughout: **JetBrains Mono**. Its fixed-width figures give the whole app the feel of a well-kept ledger, and the soft pearl surfaces keep it from feeling like a code editor.
+Two families with separate jobs: **Geist** for words (titles, body, labels, buttons) and **JetBrains Mono** for figures only (`metric-*`, `ledger-mono`: times, counts, pages, durations). Words read cleanly; numbers still line up like a ledger.
 
-- **Hierarchy by size and weight only:** 500 for headlines and amounts, 600 for small titles and badges, 400 for body text. Avoid 700+; elegance comes from size, spacing and tight negative tracking on large figures (−0.03em to −0.045em), not boldness.
-- **Size down compared to proportional fonts:** monospace runs wide, so the scale is about 10–15% smaller than a sans equivalent. Large amounts must still fit a 360dp-wide phone (e.g. `₹1,23,45,678` in `metric-hero-mobile`).
+- **Hierarchy by size and weight only:** 600 for titles and headlines, 500 for labels and amounts, 400 for body text. Avoid 700+; elegance comes from size, spacing and tight negative tracking on large type (−0.03em on headlines, −0.045em on hero figures), not boldness.
+- **Figures run wide:** mono metrics stay one step smaller than the sans scale. Large amounts must still fit a 360dp-wide phone (e.g. `₹1,23,45,678` in `metric-hero-mobile`).
 - **Ledger views (`ledger-mono`):** journal entries (Dr/Cr postings), audit logs and hashes use the same family at 12px. They differ only in being placed in an inner panel.
-- **Alignment is free:** every glyph is the same width, so numbers align in columns without extra settings. Keep `font-variant-numeric: tabular-nums` set anyway, for safety with fallback fonts.
-- **Android:** bundle JetBrains Mono (OFL licence) as a font resource with weights 400/500/600; don't rely on downloadable fonts for a finance app that must work offline.
+- **Alignment:** mono figures are fixed-width; any number set in Geist (badges) turns on `tabular-nums`.
+- **Android:** bundle Geist and JetBrains Mono (both OFL) as font assets with weights 400/500/600; don't rely on downloadable fonts for a finance app that must work offline.
 - **Indian number formatting:** `₹1,23,456.78`; compact forms `₹12.4L` and `₹1.2Cr`. Render the paise portion one tone lighter (`on-surface-variant`) in hero metrics, e.g. `₹5,465`**`.00`**.
 - **Casing:** Sentence case by default ("Monthly spending", "This month"). `label-uppercase` is reserved for table column headers and tiny status codes.
 
@@ -237,17 +237,17 @@ One family throughout: **JetBrains Mono**. Its fixed-width figures give the whol
   - Two- or three-column bento.
   - 24px margins and 20px card padding.
 - **Rhythm:** List rows are 56px; compact rows 48px; touch targets at least 44 × 44px.
-- **Page header:** Greeting in `headline-xl-mobile` ("Good morning, Fourandhalf"), with the date beneath in `body-md` muted. Action pills and icon buttons are aligned right.
+- **Page header:** The date as a small muted line in `label-regular`, with the greeting below it in `headline-xl-mobile` ("Good morning"). Action pills and icon buttons are aligned right.
 
 ## Elevation & Depth
 
-Depth is soft and physical: tiles feel gently raised, never floating.
+Depth is quiet: modules sit on a hairline with one wide, faint shadow; in dark mode the hairline alone.
 
-- **Module (resting):** Surface `#F1F1F3`, 1px border `rgba(255,255,255,0.7)` on top and left as a subtle highlight, and a soft shadow: `0 1px 2px rgba(20,20,25,0.04), 0 8px 24px rgba(20,20,25,0.06)`.
-- **Inner panel** (a module inside a module): one tone darker (`#ECECEE`), with no shadow.
+- **Module (resting):** Surface `#FFFFFF`, 1px `#E5E4E0` hairline, and in light mode `0 1px 1px rgba(21,21,21,0.03), 0 12px 32px rgba(21,21,21,0.04)`. No shadow in dark mode.
+- **One box deep:** never put a box inside a module. Separate a sub-section with a 1px `#ECEBE7` divider and spacing instead.
 - **Raised controls** (icon buttons, pills): white `#FFFFFF` fill, 1px `#DADADD` border, shadow `0 1px 2px rgba(20,20,25,0.06)`.
-- **Sheets & dialogs:** `surface-container-lowest` with shadow `0 24px 48px rgba(20,20,25,0.14)`. The scrim is `rgba(28,28,30,0.28)`.
-- **Frosted glass:** Allowed only on the navigation rail/bar and on sheets: 70–80% surface opacity with a 24px background blur. On Android below API 31 (no `RenderEffect`), fall back to a solid surface. Never put glass behind data.
+- **Sheets & dialogs:** `surface-container-lowest` with shadow `0 24px 48px rgba(20,20,25,0.14)`. The scrim is `rgba(21,21,21,0.32)`.
+- **Frosted glass:** Allowed only on the navigation rail/bar and on sheets: 90% canvas opacity with a 24px background blur. On Android below API 31 (no `RenderEffect`), fall back to a solid surface. Never put glass behind data.
 - **Motion:** 200–250ms standard easing for state changes. Numbers update in place without count-up animations.
 
 ## Shapes
@@ -267,7 +267,7 @@ Generous, consistent rounding:
 ## Components
 
 ### Buttons
-- **Primary:** Charcoal `#2A2A2D` pill, white weight-500 text, 48px height. Optionally with a circular leading icon disc, as in "+ Add card". Pressed state: `#3A3A3D`.
+- **Primary:** Ink `#151515` pill, flat (no glow), white weight-500 text, 48px height. Pressed state: `#2E2E2C`.
 - **Secondary:** White pill, 1px `#DADADD` border, ink text. Pressed state: `#F1F1F3`.
 - **Icon button:** 44px white circle, 1px `#DADADD` border, 20px outline icon in ink. Used for notifications, chat/insights and expand (`↗`).
 - **Destructive / irreversible** (e.g. *Close month*): White pill with a 1px `#B33A35` border and red text. The action requires a typed confirmation, and is never one tap.
@@ -313,12 +313,12 @@ Generous, consistent rounding:
 - **Status:** shown as a small badge (Draft, Reconciled 🔒, Prior-period) under the amount. Locked entries show a 12px lock glyph.
 
 ### Badges & status pills
-- Height 22px, `sm` or `full` radius, container color plus text color from the semantic table.
+- Height 24px, `full` radius, Geist 12px weight 600 with tabular figures, container color plus text color from the semantic table.
 - The price statuses (Verified, Manual, Mismatch, Stale, Failed, Suspicious) always use the same color and glyph across the app.
 - Dark callout pills (`#2A2A2D` fill, white `metric-delta` text) mark chart highlights such as `+12%` and `84%`.
 
 ### Segmented controls & period pickers
-- **Segmented:** a pill container (`#ECECEE`). The selected segment is a white pill with a soft shadow and ink text; unselected segments are muted text.
+- **Segmented:** a pill container (`#F2F1EE`). The selected segment is a white pill with a soft shadow and ink text; unselected segments are muted text.
 - **Period dropdown:** a white pill reading "This month ▾".
 
 ### Form inputs
@@ -337,7 +337,7 @@ Generous, consistent rounding:
 - **Semantic color in charts** is limited to deltas, the over-budget part of a bar (negative), and the goal-reached marker (champagne).
 
 ### Navigation
-- **Phone:** a bottom bar on a frosted surface with a top hairline `#DADADD`. Five items: Home · Transactions · Accounts · Invest · More. The active item sits on a charcoal pill with a white icon and label; inactive items are muted. The Quick Add button is a 56px charcoal circle with a white `+`, floating bottom-right just above the bar.
+- **Phone:** a quiet bottom bar on the canvas (frosted) with a top hairline `#E5E4E0`. The active item sits on a soft `#E8E7E3` pill with ink icon and a weight-600 label; inactive items are muted. The Quick Add button is a 56px charcoal circle with a white `+`, floating bottom-right just above the bar.
 - **Tablet:** the tile-grid rail from the reference. Each tile is about 96px square with an `lg` radius and white fill; the selected tile is charcoal with white content. Secondary actions are listed below as navigation list rows.
 
 ## Application notes (Money Matters)

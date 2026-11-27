@@ -80,11 +80,11 @@ flutter_launcher_icons:
   adaptive_icon_monochrome: assets/icon/icon_monochrome.png
 
 flutter_native_splash:
-  color: "#E8E8EA"
-  color_dark: "#0F0F11"
+  color: "#F4F4F1"
+  color_dark: "#09090A"
   android_12:
-    color: "#E8E8EA"
-    color_dark: "#0F0F11"
+    color: "#F4F4F1"
+    color_dark: "#09090A"
   android: true
   ios: false
   web: false
@@ -101,6 +101,14 @@ flutter:
     - assets/icon/icon_foreground.png
 
   fonts:
+    - family: Geist
+      fonts:
+        - asset: assets/fonts/Geist-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Geist-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Geist-SemiBold.ttf
+          weight: 600
     - family: JetBrainsMono
       fonts:
         - asset: assets/fonts/JetBrainsMono-Regular.ttf

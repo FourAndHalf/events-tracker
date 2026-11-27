@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Pearl Ledger colour roles (see design/DESIGN.md), one set per brightness.
+/// "Paper & Ink" colour roles (see design/DESIGN.md), one set per brightness.
 /// Read them with `context.pearl`.
 @immutable
 class PearlColors extends ThemeExtension<PearlColors> {
@@ -84,14 +84,14 @@ class PearlColors extends ThemeExtension<PearlColors> {
   /// Empty dots in dot-matrix visuals.
   final Color dotEmpty;
 
-  /// Top-left highlight edge on modules.
+  /// Hairline edge on modules.
   final Color highlight;
 
   /// Base colour for the soft shadows.
   final Color shadow;
   final Color scrim;
 
-  /// Soft pearl wash for the one hero module on a screen.
+  /// Surface of the one hero module on a screen (plain paper in light).
   final Color heroStart;
   final Color heroEnd;
 
@@ -102,19 +102,19 @@ class PearlColors extends ThemeExtension<PearlColors> {
   );
 
   static const light = PearlColors(
-    canvas: Color(0xFFE8E8EA),
-    module: Color(0xFFF1F1F3),
-    inner: Color(0xFFECECEE),
-    high: Color(0xFFE6E6E9),
+    canvas: Color(0xFFF4F4F1),
+    module: Color(0xFFFFFFFF),
+    inner: Color(0xFFF2F1EE),
+    high: Color(0xFFEAE9E5),
     raised: Color(0xFFFFFFFF),
-    ink: Color(0xFF1C1C1E),
-    muted: Color(0xFF626267),
-    outline: Color(0xFFA1A1A6),
-    hairline: Color(0xFFDADADD),
-    divider: Color(0xFFE0E0E3),
-    anchor: Color(0xFF2A2A2D),
+    ink: Color(0xFF151515),
+    muted: Color(0xFF5C5C58),
+    outline: Color(0xFFA2A19C),
+    hairline: Color(0xFFE5E4E0),
+    divider: Color(0xFFECEBE7),
+    anchor: Color(0xFF151515),
     onAnchor: Color(0xFFFFFFFF),
-    anchorPressed: Color(0xFF3A3A3D),
+    anchorPressed: Color(0xFF2E2E2C),
     champagne: Color(0xFF7A6A47),
     champagneContainer: Color(0xFFEDE6D6),
     positive: Color(0xFF23784A),
@@ -125,29 +125,29 @@ class PearlColors extends ThemeExtension<PearlColors> {
     warningContainer: Color(0xFFF6E7CC),
     info: Color(0xFF3F5F80),
     infoContainer: Color(0xFFDFE8F1),
-    barIdle: Color(0xFFC9C9CD),
-    dotEmpty: Color(0xFFD4D4D8),
-    highlight: Color(0xB3FFFFFF),
-    shadow: Color(0xFF141419),
-    scrim: Color(0x471C1C1E),
-    heroStart: Color(0xFFF6F4EF),
-    heroEnd: Color(0xFFE9E6DE),
+    barIdle: Color(0xFFD5D4CF),
+    dotEmpty: Color(0xFFE8E7E3),
+    highlight: Color(0xFFE5E4E0),
+    shadow: Color(0xFF151515),
+    scrim: Color(0x52151515),
+    heroStart: Color(0xFFFFFFFF),
+    heroEnd: Color(0xFFFFFFFF),
   );
 
   static const dark = PearlColors(
-    canvas: Color(0xFF0F0F11),
-    module: Color(0xFF161618),
+    canvas: Color(0xFF09090A),
+    module: Color(0xFF141416),
     inner: Color(0xFF1C1C1F),
-    high: Color(0xFF232326),
-    raised: Color(0xFF1C1C1F),
-    ink: Color(0xFFECECEE),
-    muted: Color(0xFFA0A0A6),
-    outline: Color(0xFF5A5A60),
-    hairline: Color(0xFF2C2C30),
-    divider: Color(0xFF2C2C30),
-    anchor: Color(0xFFECECEE),
-    onAnchor: Color(0xFF161618),
-    anchorPressed: Color(0xFFD6D6DA),
+    high: Color(0xFF202023),
+    raised: Color(0xFF202023),
+    ink: Color(0xFFF2F2EF),
+    muted: Color(0xFFA6A6A2),
+    outline: Color(0xFF5C5C59),
+    hairline: Color(0xFF26262A),
+    divider: Color(0xFF222226),
+    anchor: Color(0xFFF2F2EF),
+    onAnchor: Color(0xFF141416),
+    anchorPressed: Color(0xFFC9C9C5),
     champagne: Color(0xFFCDBB92),
     champagneContainer: Color(0xFF2A261D),
     positive: Color(0xFF5BBF86),
@@ -158,13 +158,13 @@ class PearlColors extends ThemeExtension<PearlColors> {
     warningContainer: Color(0xFF2D2516),
     info: Color(0xFF8FB0D3),
     infoContainer: Color(0xFF1A2430),
-    barIdle: Color(0xFF3A3A3F),
-    dotEmpty: Color(0xFF2C2C30),
-    highlight: Color(0x0AFFFFFF),
+    barIdle: Color(0xFF36363B),
+    dotEmpty: Color(0xFF26262A),
+    highlight: Color(0xFF26262A),
     shadow: Color(0xFF000000),
     scrim: Color(0x8C000000),
-    heroStart: Color(0xFF1E1E21),
-    heroEnd: Color(0xFF161618),
+    heroStart: Color(0xFF1A1A1D),
+    heroEnd: Color(0xFF141416),
   );
 
   @override

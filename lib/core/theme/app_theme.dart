@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 
 import 'pearl_colors.dart';
 
-const _font = 'JetBrainsMono';
+/// Words are set in Geist; figures (times, counts, pages, money) in
+/// JetBrains Mono so columns of numbers line up.
+const _font = 'Geist';
+const _mono = 'JetBrainsMono';
 
 TextStyle _t(double size, double height, FontWeight w, double spacingEm) =>
     TextStyle(
@@ -11,18 +14,30 @@ TextStyle _t(double size, double height, FontWeight w, double spacingEm) =>
       height: height / size,
       fontWeight: w,
       letterSpacing: size * spacingEm,
+    );
+
+TextStyle _m(double size, double height, FontWeight w, double spacingEm) =>
+    TextStyle(
+      fontFamily: _mono,
+      fontSize: size,
+      height: height / size,
+      fontWeight: w,
+      letterSpacing: size * spacingEm,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
 
-/// Pearl Ledger type styles that have no Material text-theme slot. They carry
-/// no colour, so they take the surrounding ink.
+/// Type styles that have no Material text-theme slot. They carry no colour,
+/// so they take the surrounding ink.
 abstract final class PearlType {
-  static final metricHero = _t(32, 38, FontWeight.w500, -0.045);
-  static final metricCard = _t(18, 24, FontWeight.w500, -0.03);
-  static final metricTable = _t(13, 18, FontWeight.w500, -0.01);
-  static final metricDelta = _t(10, 12, FontWeight.w600, 0);
-  static final ledger = _t(12, 18, FontWeight.w400, 0);
-  static final labelUppercase = _t(10, 12, FontWeight.w600, 0.08);
+  static const family = _font;
+  static const mono = _mono;
+
+  static final metricHero = _m(32, 38, FontWeight.w500, -0.045);
+  static final metricCard = _m(18, 24, FontWeight.w500, -0.03);
+  static final metricTable = _m(13, 18, FontWeight.w500, -0.01);
+  static final metricDelta = _m(10, 12, FontWeight.w600, 0);
+  static final ledger = _m(12, 18, FontWeight.w400, 0);
+  static final labelUppercase = _t(10, 12, FontWeight.w600, 0.09);
 }
 
 final pearlLightTheme = _build(PearlColors.light, Brightness.light);
@@ -34,17 +49,17 @@ ThemeData _build(PearlColors c, Brightness brightness) {
 
   final text = TextTheme(
     displaySmall: ink(PearlType.metricHero),
-    headlineMedium: ink(_t(22, 28, FontWeight.w500, -0.03)),
-    headlineSmall: ink(_t(18, 24, FontWeight.w500, -0.02)),
-    titleLarge: ink(_t(18, 24, FontWeight.w500, -0.02)),
-    titleMedium: ink(_t(14, 20, FontWeight.w600, -0.01)),
-    titleSmall: ink(_t(13, 19, FontWeight.w500, 0)),
-    bodyLarge: ink(_t(15, 22, FontWeight.w400, 0)),
-    bodyMedium: ink(_t(13, 19, FontWeight.w400, 0)),
-    bodySmall: muted(_t(11, 15, FontWeight.w400, 0)),
-    labelLarge: ink(_t(13, 18, FontWeight.w500, 0)),
-    labelMedium: muted(_t(11, 14, FontWeight.w500, 0)),
-    labelSmall: muted(_t(10, 12, FontWeight.w600, 0)),
+    headlineMedium: ink(_t(30, 36, FontWeight.w600, -0.03)),
+    headlineSmall: ink(_t(24, 30, FontWeight.w600, -0.025)),
+    titleLarge: ink(_t(19, 24, FontWeight.w600, -0.02)),
+    titleMedium: ink(_t(16, 22, FontWeight.w600, -0.0125)),
+    titleSmall: ink(_t(14, 20, FontWeight.w600, -0.007)),
+    bodyLarge: ink(_t(16, 24, FontWeight.w400, 0)),
+    bodyMedium: ink(_t(14, 20, FontWeight.w400, 0)),
+    bodySmall: muted(_t(12, 16, FontWeight.w400, 0)),
+    labelLarge: ink(_t(15, 20, FontWeight.w500, -0.007)),
+    labelMedium: muted(_t(12, 16, FontWeight.w500, 0)),
+    labelSmall: muted(_t(11, 14, FontWeight.w600, 0.055)),
   );
 
   final scheme = ColorScheme(

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pearl Ledger colours for the home-screen widget (design/DESIGN.md). -->
+<!-- Paper &amp; Ink colours for the home-screen widget (design/DESIGN.md). -->
 <resources>
-    <color name="widget_canvas">#E8E8EA</color>
-    <color name="widget_module">#F1F1F3</color>
-    <color name="widget_ink">#1C1C1E</color>
-    <color name="widget_muted">#626267</color>
-    <color name="widget_anchor">#2A2A2D</color>
+    <color name="widget_canvas">#F4F4F1</color>
+    <color name="widget_module">#FFFFFF</color>
+    <color name="widget_ink">#151515</color>
+    <color name="widget_muted">#5C5C58</color>
+    <color name="widget_anchor">#151515</color>
     <color name="widget_on_anchor">#FFFFFF</color>
 </resources>

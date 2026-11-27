@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="widget_canvas">#0F0F11</color>
-    <color name="widget_module">#161618</color>
-    <color name="widget_ink">#ECECEE</color>
-    <color name="widget_muted">#A0A0A6</color>
-    <color name="widget_anchor">#ECECEE</color>
-    <color name="widget_on_anchor">#161618</color>
+    <color name="widget_canvas">#09090A</color>
+    <color name="widget_module">#141416</color>
+    <color name="widget_ink">#F2F2EF</color>
+    <color name="widget_muted">#A6A6A2</color>
+    <color name="widget_anchor">#F2F2EF</color>
+    <color name="widget_on_anchor">#141416</color>
 </resources>
