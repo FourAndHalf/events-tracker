@@ -29,6 +29,20 @@ class Settings extends Table {
   IntColumn get expenseReminderMinutes =>
       integer().withDefault(const Constant(1260))();
   IntColumn get dailyPageGoal => integer().withDefault(const Constant(25))();
+  // Evening reading nudge (19:00): a quote if the day before reached
+  // [readNudgePages] pages or [readNudgeGoalMinutes] minutes, else a nudge.
+  BoolColumn get readNudgeEnabled =>
+      boolean().withDefault(const Constant(true))();
+  IntColumn get readNudgeMinutes =>
+      integer().withDefault(const Constant(1140))();
+  IntColumn get readNudgePages => integer().withDefault(const Constant(20))();
+  IntColumn get readNudgeGoalMinutes =>
+      integer().withDefault(const Constant(60))();
+  // Evening rest nudge (20:00) when last night missed the sleep goal.
+  BoolColumn get sleepNudgeEnabled =>
+      boolean().withDefault(const Constant(true))();
+  IntColumn get sleepNudgeMinutes =>
+      integer().withDefault(const Constant(1200))();
 
   @override
   Set<Column> get primaryKey => {id};

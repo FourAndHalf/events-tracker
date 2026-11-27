@@ -168,6 +168,83 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
     requiredDuringInsert: false,
     defaultValue: const Constant(25),
   );
+  static const VerificationMeta _readNudgeEnabledMeta = const VerificationMeta(
+    'readNudgeEnabled',
+  );
+  @override
+  late final GeneratedColumn<bool> readNudgeEnabled = GeneratedColumn<bool>(
+    'read_nudge_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("read_nudge_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _readNudgeMinutesMeta = const VerificationMeta(
+    'readNudgeMinutes',
+  );
+  @override
+  late final GeneratedColumn<int> readNudgeMinutes = GeneratedColumn<int>(
+    'read_nudge_minutes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1140),
+  );
+  static const VerificationMeta _readNudgePagesMeta = const VerificationMeta(
+    'readNudgePages',
+  );
+  @override
+  late final GeneratedColumn<int> readNudgePages = GeneratedColumn<int>(
+    'read_nudge_pages',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(20),
+  );
+  static const VerificationMeta _readNudgeGoalMinutesMeta =
+      const VerificationMeta('readNudgeGoalMinutes');
+  @override
+  late final GeneratedColumn<int> readNudgeGoalMinutes = GeneratedColumn<int>(
+    'read_nudge_goal_minutes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(60),
+  );
+  static const VerificationMeta _sleepNudgeEnabledMeta = const VerificationMeta(
+    'sleepNudgeEnabled',
+  );
+  @override
+  late final GeneratedColumn<bool> sleepNudgeEnabled = GeneratedColumn<bool>(
+    'sleep_nudge_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("sleep_nudge_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _sleepNudgeMinutesMeta = const VerificationMeta(
+    'sleepNudgeMinutes',
+  );
+  @override
+  late final GeneratedColumn<int> sleepNudgeMinutes = GeneratedColumn<int>(
+    'sleep_nudge_minutes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1200),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -183,6 +260,12 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
     expenseReminderEnabled,
     expenseReminderMinutes,
     dailyPageGoal,
+    readNudgeEnabled,
+    readNudgeMinutes,
+    readNudgePages,
+    readNudgeGoalMinutes,
+    sleepNudgeEnabled,
+    sleepNudgeMinutes,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -307,6 +390,60 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
         ),
       );
     }
+    if (data.containsKey('read_nudge_enabled')) {
+      context.handle(
+        _readNudgeEnabledMeta,
+        readNudgeEnabled.isAcceptableOrUnknown(
+          data['read_nudge_enabled']!,
+          _readNudgeEnabledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('read_nudge_minutes')) {
+      context.handle(
+        _readNudgeMinutesMeta,
+        readNudgeMinutes.isAcceptableOrUnknown(
+          data['read_nudge_minutes']!,
+          _readNudgeMinutesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('read_nudge_pages')) {
+      context.handle(
+        _readNudgePagesMeta,
+        readNudgePages.isAcceptableOrUnknown(
+          data['read_nudge_pages']!,
+          _readNudgePagesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('read_nudge_goal_minutes')) {
+      context.handle(
+        _readNudgeGoalMinutesMeta,
+        readNudgeGoalMinutes.isAcceptableOrUnknown(
+          data['read_nudge_goal_minutes']!,
+          _readNudgeGoalMinutesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sleep_nudge_enabled')) {
+      context.handle(
+        _sleepNudgeEnabledMeta,
+        sleepNudgeEnabled.isAcceptableOrUnknown(
+          data['sleep_nudge_enabled']!,
+          _sleepNudgeEnabledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sleep_nudge_minutes')) {
+      context.handle(
+        _sleepNudgeMinutesMeta,
+        sleepNudgeMinutes.isAcceptableOrUnknown(
+          data['sleep_nudge_minutes']!,
+          _sleepNudgeMinutesMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -368,6 +505,30 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
         DriftSqlType.int,
         data['${effectivePrefix}daily_page_goal'],
       )!,
+      readNudgeEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}read_nudge_enabled'],
+      )!,
+      readNudgeMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}read_nudge_minutes'],
+      )!,
+      readNudgePages: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}read_nudge_pages'],
+      )!,
+      readNudgeGoalMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}read_nudge_goal_minutes'],
+      )!,
+      sleepNudgeEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}sleep_nudge_enabled'],
+      )!,
+      sleepNudgeMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sleep_nudge_minutes'],
+      )!,
     );
   }
 
@@ -391,6 +552,12 @@ class Setting extends DataClass implements Insertable<Setting> {
   final bool expenseReminderEnabled;
   final int expenseReminderMinutes;
   final int dailyPageGoal;
+  final bool readNudgeEnabled;
+  final int readNudgeMinutes;
+  final int readNudgePages;
+  final int readNudgeGoalMinutes;
+  final bool sleepNudgeEnabled;
+  final int sleepNudgeMinutes;
   const Setting({
     required this.id,
     required this.currencySymbol,
@@ -405,6 +572,12 @@ class Setting extends DataClass implements Insertable<Setting> {
     required this.expenseReminderEnabled,
     required this.expenseReminderMinutes,
     required this.dailyPageGoal,
+    required this.readNudgeEnabled,
+    required this.readNudgeMinutes,
+    required this.readNudgePages,
+    required this.readNudgeGoalMinutes,
+    required this.sleepNudgeEnabled,
+    required this.sleepNudgeMinutes,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -424,6 +597,12 @@ class Setting extends DataClass implements Insertable<Setting> {
     map['expense_reminder_enabled'] = Variable<bool>(expenseReminderEnabled);
     map['expense_reminder_minutes'] = Variable<int>(expenseReminderMinutes);
     map['daily_page_goal'] = Variable<int>(dailyPageGoal);
+    map['read_nudge_enabled'] = Variable<bool>(readNudgeEnabled);
+    map['read_nudge_minutes'] = Variable<int>(readNudgeMinutes);
+    map['read_nudge_pages'] = Variable<int>(readNudgePages);
+    map['read_nudge_goal_minutes'] = Variable<int>(readNudgeGoalMinutes);
+    map['sleep_nudge_enabled'] = Variable<bool>(sleepNudgeEnabled);
+    map['sleep_nudge_minutes'] = Variable<int>(sleepNudgeMinutes);
     return map;
   }
 
@@ -442,6 +621,12 @@ class Setting extends DataClass implements Insertable<Setting> {
       expenseReminderEnabled: Value(expenseReminderEnabled),
       expenseReminderMinutes: Value(expenseReminderMinutes),
       dailyPageGoal: Value(dailyPageGoal),
+      readNudgeEnabled: Value(readNudgeEnabled),
+      readNudgeMinutes: Value(readNudgeMinutes),
+      readNudgePages: Value(readNudgePages),
+      readNudgeGoalMinutes: Value(readNudgeGoalMinutes),
+      sleepNudgeEnabled: Value(sleepNudgeEnabled),
+      sleepNudgeMinutes: Value(sleepNudgeMinutes),
     );
   }
 
@@ -480,6 +665,14 @@ class Setting extends DataClass implements Insertable<Setting> {
         json['expenseReminderMinutes'],
       ),
       dailyPageGoal: serializer.fromJson<int>(json['dailyPageGoal']),
+      readNudgeEnabled: serializer.fromJson<bool>(json['readNudgeEnabled']),
+      readNudgeMinutes: serializer.fromJson<int>(json['readNudgeMinutes']),
+      readNudgePages: serializer.fromJson<int>(json['readNudgePages']),
+      readNudgeGoalMinutes: serializer.fromJson<int>(
+        json['readNudgeGoalMinutes'],
+      ),
+      sleepNudgeEnabled: serializer.fromJson<bool>(json['sleepNudgeEnabled']),
+      sleepNudgeMinutes: serializer.fromJson<int>(json['sleepNudgeMinutes']),
     );
   }
   @override
@@ -501,6 +694,12 @@ class Setting extends DataClass implements Insertable<Setting> {
       'expenseReminderEnabled': serializer.toJson<bool>(expenseReminderEnabled),
       'expenseReminderMinutes': serializer.toJson<int>(expenseReminderMinutes),
       'dailyPageGoal': serializer.toJson<int>(dailyPageGoal),
+      'readNudgeEnabled': serializer.toJson<bool>(readNudgeEnabled),
+      'readNudgeMinutes': serializer.toJson<int>(readNudgeMinutes),
+      'readNudgePages': serializer.toJson<int>(readNudgePages),
+      'readNudgeGoalMinutes': serializer.toJson<int>(readNudgeGoalMinutes),
+      'sleepNudgeEnabled': serializer.toJson<bool>(sleepNudgeEnabled),
+      'sleepNudgeMinutes': serializer.toJson<int>(sleepNudgeMinutes),
     };
   }
 
@@ -518,6 +717,12 @@ class Setting extends DataClass implements Insertable<Setting> {
     bool? expenseReminderEnabled,
     int? expenseReminderMinutes,
     int? dailyPageGoal,
+    bool? readNudgeEnabled,
+    int? readNudgeMinutes,
+    int? readNudgePages,
+    int? readNudgeGoalMinutes,
+    bool? sleepNudgeEnabled,
+    int? sleepNudgeMinutes,
   }) => Setting(
     id: id ?? this.id,
     currencySymbol: currencySymbol ?? this.currencySymbol,
@@ -536,6 +741,12 @@ class Setting extends DataClass implements Insertable<Setting> {
     expenseReminderMinutes:
         expenseReminderMinutes ?? this.expenseReminderMinutes,
     dailyPageGoal: dailyPageGoal ?? this.dailyPageGoal,
+    readNudgeEnabled: readNudgeEnabled ?? this.readNudgeEnabled,
+    readNudgeMinutes: readNudgeMinutes ?? this.readNudgeMinutes,
+    readNudgePages: readNudgePages ?? this.readNudgePages,
+    readNudgeGoalMinutes: readNudgeGoalMinutes ?? this.readNudgeGoalMinutes,
+    sleepNudgeEnabled: sleepNudgeEnabled ?? this.sleepNudgeEnabled,
+    sleepNudgeMinutes: sleepNudgeMinutes ?? this.sleepNudgeMinutes,
   );
   Setting copyWithCompanion(SettingsCompanion data) {
     return Setting(
@@ -576,6 +787,24 @@ class Setting extends DataClass implements Insertable<Setting> {
       dailyPageGoal: data.dailyPageGoal.present
           ? data.dailyPageGoal.value
           : this.dailyPageGoal,
+      readNudgeEnabled: data.readNudgeEnabled.present
+          ? data.readNudgeEnabled.value
+          : this.readNudgeEnabled,
+      readNudgeMinutes: data.readNudgeMinutes.present
+          ? data.readNudgeMinutes.value
+          : this.readNudgeMinutes,
+      readNudgePages: data.readNudgePages.present
+          ? data.readNudgePages.value
+          : this.readNudgePages,
+      readNudgeGoalMinutes: data.readNudgeGoalMinutes.present
+          ? data.readNudgeGoalMinutes.value
+          : this.readNudgeGoalMinutes,
+      sleepNudgeEnabled: data.sleepNudgeEnabled.present
+          ? data.sleepNudgeEnabled.value
+          : this.sleepNudgeEnabled,
+      sleepNudgeMinutes: data.sleepNudgeMinutes.present
+          ? data.sleepNudgeMinutes.value
+          : this.sleepNudgeMinutes,
     );
   }
 
@@ -594,7 +823,13 @@ class Setting extends DataClass implements Insertable<Setting> {
           ..write('bedtimeReminderLeadMinutes: $bedtimeReminderLeadMinutes, ')
           ..write('expenseReminderEnabled: $expenseReminderEnabled, ')
           ..write('expenseReminderMinutes: $expenseReminderMinutes, ')
-          ..write('dailyPageGoal: $dailyPageGoal')
+          ..write('dailyPageGoal: $dailyPageGoal, ')
+          ..write('readNudgeEnabled: $readNudgeEnabled, ')
+          ..write('readNudgeMinutes: $readNudgeMinutes, ')
+          ..write('readNudgePages: $readNudgePages, ')
+          ..write('readNudgeGoalMinutes: $readNudgeGoalMinutes, ')
+          ..write('sleepNudgeEnabled: $sleepNudgeEnabled, ')
+          ..write('sleepNudgeMinutes: $sleepNudgeMinutes')
           ..write(')'))
         .toString();
   }
@@ -614,6 +849,12 @@ class Setting extends DataClass implements Insertable<Setting> {
     expenseReminderEnabled,
     expenseReminderMinutes,
     dailyPageGoal,
+    readNudgeEnabled,
+    readNudgeMinutes,
+    readNudgePages,
+    readNudgeGoalMinutes,
+    sleepNudgeEnabled,
+    sleepNudgeMinutes,
   );
   @override
   bool operator ==(Object other) =>
@@ -631,7 +872,13 @@ class Setting extends DataClass implements Insertable<Setting> {
           other.bedtimeReminderLeadMinutes == this.bedtimeReminderLeadMinutes &&
           other.expenseReminderEnabled == this.expenseReminderEnabled &&
           other.expenseReminderMinutes == this.expenseReminderMinutes &&
-          other.dailyPageGoal == this.dailyPageGoal);
+          other.dailyPageGoal == this.dailyPageGoal &&
+          other.readNudgeEnabled == this.readNudgeEnabled &&
+          other.readNudgeMinutes == this.readNudgeMinutes &&
+          other.readNudgePages == this.readNudgePages &&
+          other.readNudgeGoalMinutes == this.readNudgeGoalMinutes &&
+          other.sleepNudgeEnabled == this.sleepNudgeEnabled &&
+          other.sleepNudgeMinutes == this.sleepNudgeMinutes);
 }
 
 class SettingsCompanion extends UpdateCompanion<Setting> {
@@ -648,6 +895,12 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
   final Value<bool> expenseReminderEnabled;
   final Value<int> expenseReminderMinutes;
   final Value<int> dailyPageGoal;
+  final Value<bool> readNudgeEnabled;
+  final Value<int> readNudgeMinutes;
+  final Value<int> readNudgePages;
+  final Value<int> readNudgeGoalMinutes;
+  final Value<bool> sleepNudgeEnabled;
+  final Value<int> sleepNudgeMinutes;
   const SettingsCompanion({
     this.id = const Value.absent(),
     this.currencySymbol = const Value.absent(),
@@ -662,6 +915,12 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     this.expenseReminderEnabled = const Value.absent(),
     this.expenseReminderMinutes = const Value.absent(),
     this.dailyPageGoal = const Value.absent(),
+    this.readNudgeEnabled = const Value.absent(),
+    this.readNudgeMinutes = const Value.absent(),
+    this.readNudgePages = const Value.absent(),
+    this.readNudgeGoalMinutes = const Value.absent(),
+    this.sleepNudgeEnabled = const Value.absent(),
+    this.sleepNudgeMinutes = const Value.absent(),
   });
   SettingsCompanion.insert({
     this.id = const Value.absent(),
@@ -677,6 +936,12 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     this.expenseReminderEnabled = const Value.absent(),
     this.expenseReminderMinutes = const Value.absent(),
     this.dailyPageGoal = const Value.absent(),
+    this.readNudgeEnabled = const Value.absent(),
+    this.readNudgeMinutes = const Value.absent(),
+    this.readNudgePages = const Value.absent(),
+    this.readNudgeGoalMinutes = const Value.absent(),
+    this.sleepNudgeEnabled = const Value.absent(),
+    this.sleepNudgeMinutes = const Value.absent(),
   });
   static Insertable<Setting> custom({
     Expression<int>? id,
@@ -692,6 +957,12 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     Expression<bool>? expenseReminderEnabled,
     Expression<int>? expenseReminderMinutes,
     Expression<int>? dailyPageGoal,
+    Expression<bool>? readNudgeEnabled,
+    Expression<int>? readNudgeMinutes,
+    Expression<int>? readNudgePages,
+    Expression<int>? readNudgeGoalMinutes,
+    Expression<bool>? sleepNudgeEnabled,
+    Expression<int>? sleepNudgeMinutes,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -715,6 +986,13 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
       if (expenseReminderMinutes != null)
         'expense_reminder_minutes': expenseReminderMinutes,
       if (dailyPageGoal != null) 'daily_page_goal': dailyPageGoal,
+      if (readNudgeEnabled != null) 'read_nudge_enabled': readNudgeEnabled,
+      if (readNudgeMinutes != null) 'read_nudge_minutes': readNudgeMinutes,
+      if (readNudgePages != null) 'read_nudge_pages': readNudgePages,
+      if (readNudgeGoalMinutes != null)
+        'read_nudge_goal_minutes': readNudgeGoalMinutes,
+      if (sleepNudgeEnabled != null) 'sleep_nudge_enabled': sleepNudgeEnabled,
+      if (sleepNudgeMinutes != null) 'sleep_nudge_minutes': sleepNudgeMinutes,
     });
   }
 
@@ -732,6 +1010,12 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     Value<bool>? expenseReminderEnabled,
     Value<int>? expenseReminderMinutes,
     Value<int>? dailyPageGoal,
+    Value<bool>? readNudgeEnabled,
+    Value<int>? readNudgeMinutes,
+    Value<int>? readNudgePages,
+    Value<int>? readNudgeGoalMinutes,
+    Value<bool>? sleepNudgeEnabled,
+    Value<int>? sleepNudgeMinutes,
   }) {
     return SettingsCompanion(
       id: id ?? this.id,
@@ -751,6 +1035,12 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
       expenseReminderMinutes:
           expenseReminderMinutes ?? this.expenseReminderMinutes,
       dailyPageGoal: dailyPageGoal ?? this.dailyPageGoal,
+      readNudgeEnabled: readNudgeEnabled ?? this.readNudgeEnabled,
+      readNudgeMinutes: readNudgeMinutes ?? this.readNudgeMinutes,
+      readNudgePages: readNudgePages ?? this.readNudgePages,
+      readNudgeGoalMinutes: readNudgeGoalMinutes ?? this.readNudgeGoalMinutes,
+      sleepNudgeEnabled: sleepNudgeEnabled ?? this.sleepNudgeEnabled,
+      sleepNudgeMinutes: sleepNudgeMinutes ?? this.sleepNudgeMinutes,
     );
   }
 
@@ -804,6 +1094,26 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     if (dailyPageGoal.present) {
       map['daily_page_goal'] = Variable<int>(dailyPageGoal.value);
     }
+    if (readNudgeEnabled.present) {
+      map['read_nudge_enabled'] = Variable<bool>(readNudgeEnabled.value);
+    }
+    if (readNudgeMinutes.present) {
+      map['read_nudge_minutes'] = Variable<int>(readNudgeMinutes.value);
+    }
+    if (readNudgePages.present) {
+      map['read_nudge_pages'] = Variable<int>(readNudgePages.value);
+    }
+    if (readNudgeGoalMinutes.present) {
+      map['read_nudge_goal_minutes'] = Variable<int>(
+        readNudgeGoalMinutes.value,
+      );
+    }
+    if (sleepNudgeEnabled.present) {
+      map['sleep_nudge_enabled'] = Variable<bool>(sleepNudgeEnabled.value);
+    }
+    if (sleepNudgeMinutes.present) {
+      map['sleep_nudge_minutes'] = Variable<int>(sleepNudgeMinutes.value);
+    }
     return map;
   }
 
@@ -822,7 +1132,13 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
           ..write('bedtimeReminderLeadMinutes: $bedtimeReminderLeadMinutes, ')
           ..write('expenseReminderEnabled: $expenseReminderEnabled, ')
           ..write('expenseReminderMinutes: $expenseReminderMinutes, ')
-          ..write('dailyPageGoal: $dailyPageGoal')
+          ..write('dailyPageGoal: $dailyPageGoal, ')
+          ..write('readNudgeEnabled: $readNudgeEnabled, ')
+          ..write('readNudgeMinutes: $readNudgeMinutes, ')
+          ..write('readNudgePages: $readNudgePages, ')
+          ..write('readNudgeGoalMinutes: $readNudgeGoalMinutes, ')
+          ..write('sleepNudgeEnabled: $sleepNudgeEnabled, ')
+          ..write('sleepNudgeMinutes: $sleepNudgeMinutes')
           ..write(')'))
         .toString();
   }
@@ -7635,6 +7951,12 @@ typedef $$SettingsTableCreateCompanionBuilder = SettingsCompanion Function({
   Value<bool> expenseReminderEnabled,
   Value<int> expenseReminderMinutes,
   Value<int> dailyPageGoal,
+  Value<bool> readNudgeEnabled,
+  Value<int> readNudgeMinutes,
+  Value<int> readNudgePages,
+  Value<int> readNudgeGoalMinutes,
+  Value<bool> sleepNudgeEnabled,
+  Value<int> sleepNudgeMinutes,
 });
 typedef $$SettingsTableUpdateCompanionBuilder = SettingsCompanion Function({
   Value<int> id,
@@ -7650,6 +7972,12 @@ typedef $$SettingsTableUpdateCompanionBuilder = SettingsCompanion Function({
   Value<bool> expenseReminderEnabled,
   Value<int> expenseReminderMinutes,
   Value<int> dailyPageGoal,
+  Value<bool> readNudgeEnabled,
+  Value<int> readNudgeMinutes,
+  Value<int> readNudgePages,
+  Value<int> readNudgeGoalMinutes,
+  Value<bool> sleepNudgeEnabled,
+  Value<int> sleepNudgeMinutes,
 });
 
 class $$SettingsTableFilterComposer
@@ -7723,6 +8051,36 @@ class $$SettingsTableFilterComposer
 
   ColumnFilters<int> get dailyPageGoal => $composableBuilder(
     column: $table.dailyPageGoal,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get readNudgeEnabled => $composableBuilder(
+    column: $table.readNudgeEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get readNudgeMinutes => $composableBuilder(
+    column: $table.readNudgeMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get readNudgePages => $composableBuilder(
+    column: $table.readNudgePages,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get readNudgeGoalMinutes => $composableBuilder(
+    column: $table.readNudgeGoalMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get sleepNudgeEnabled => $composableBuilder(
+    column: $table.sleepNudgeEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sleepNudgeMinutes => $composableBuilder(
+    column: $table.sleepNudgeMinutes,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -7800,6 +8158,36 @@ class $$SettingsTableOrderingComposer
     column: $table.dailyPageGoal,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get readNudgeEnabled => $composableBuilder(
+    column: $table.readNudgeEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get readNudgeMinutes => $composableBuilder(
+    column: $table.readNudgeMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get readNudgePages => $composableBuilder(
+    column: $table.readNudgePages,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get readNudgeGoalMinutes => $composableBuilder(
+    column: $table.readNudgeGoalMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get sleepNudgeEnabled => $composableBuilder(
+    column: $table.sleepNudgeEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sleepNudgeMinutes => $composableBuilder(
+    column: $table.sleepNudgeMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$SettingsTableAnnotationComposer
@@ -7873,6 +8261,36 @@ class $$SettingsTableAnnotationComposer
     column: $table.dailyPageGoal,
     builder: (column) => column,
   );
+
+  GeneratedColumn<bool> get readNudgeEnabled => $composableBuilder(
+    column: $table.readNudgeEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get readNudgeMinutes => $composableBuilder(
+    column: $table.readNudgeMinutes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get readNudgePages => $composableBuilder(
+    column: $table.readNudgePages,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get readNudgeGoalMinutes => $composableBuilder(
+    column: $table.readNudgeGoalMinutes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get sleepNudgeEnabled => $composableBuilder(
+    column: $table.sleepNudgeEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sleepNudgeMinutes => $composableBuilder(
+    column: $table.sleepNudgeMinutes,
+    builder: (column) => column,
+  );
 }
 
 class $$SettingsTableTableManager
@@ -7916,6 +8334,12 @@ class $$SettingsTableTableManager
                 Value<bool> expenseReminderEnabled = const Value.absent(),
                 Value<int> expenseReminderMinutes = const Value.absent(),
                 Value<int> dailyPageGoal = const Value.absent(),
+                Value<bool> readNudgeEnabled = const Value.absent(),
+                Value<int> readNudgeMinutes = const Value.absent(),
+                Value<int> readNudgePages = const Value.absent(),
+                Value<int> readNudgeGoalMinutes = const Value.absent(),
+                Value<bool> sleepNudgeEnabled = const Value.absent(),
+                Value<int> sleepNudgeMinutes = const Value.absent(),
               }) => SettingsCompanion(
                 id: id,
                 currencySymbol: currencySymbol,
@@ -7930,6 +8354,12 @@ class $$SettingsTableTableManager
                 expenseReminderEnabled: expenseReminderEnabled,
                 expenseReminderMinutes: expenseReminderMinutes,
                 dailyPageGoal: dailyPageGoal,
+                readNudgeEnabled: readNudgeEnabled,
+                readNudgeMinutes: readNudgeMinutes,
+                readNudgePages: readNudgePages,
+                readNudgeGoalMinutes: readNudgeGoalMinutes,
+                sleepNudgeEnabled: sleepNudgeEnabled,
+                sleepNudgeMinutes: sleepNudgeMinutes,
               ),
           createCompanionCallback:
               ({
@@ -7946,6 +8376,12 @@ class $$SettingsTableTableManager
                 Value<bool> expenseReminderEnabled = const Value.absent(),
                 Value<int> expenseReminderMinutes = const Value.absent(),
                 Value<int> dailyPageGoal = const Value.absent(),
+                Value<bool> readNudgeEnabled = const Value.absent(),
+                Value<int> readNudgeMinutes = const Value.absent(),
+                Value<int> readNudgePages = const Value.absent(),
+                Value<int> readNudgeGoalMinutes = const Value.absent(),
+                Value<bool> sleepNudgeEnabled = const Value.absent(),
+                Value<int> sleepNudgeMinutes = const Value.absent(),
               }) => SettingsCompanion.insert(
                 id: id,
                 currencySymbol: currencySymbol,
@@ -7960,6 +8396,12 @@ class $$SettingsTableTableManager
                 expenseReminderEnabled: expenseReminderEnabled,
                 expenseReminderMinutes: expenseReminderMinutes,
                 dailyPageGoal: dailyPageGoal,
+                readNudgeEnabled: readNudgeEnabled,
+                readNudgeMinutes: readNudgeMinutes,
+                readNudgePages: readNudgePages,
+                readNudgeGoalMinutes: readNudgeGoalMinutes,
+                sleepNudgeEnabled: sleepNudgeEnabled,
+                sleepNudgeMinutes: sleepNudgeMinutes,
               ),
           withReferenceMapper: (p0) => p0
               .map(

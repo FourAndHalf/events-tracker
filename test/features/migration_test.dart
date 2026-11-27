@@ -29,6 +29,12 @@ void main() {
     expect(s.sleepGoalMinutes, 420);
     expect(s.weeklyReportEnabled, isTrue); // new columns get defaults
     expect(s.weeklyReportMinutes, 1140);
+    expect(s.readNudgeEnabled, isTrue); // v10 nudge settings
+    expect(s.readNudgeMinutes, 1140);
+    expect(s.readNudgePages, 20);
+    expect(s.readNudgeGoalMinutes, 60);
+    expect(s.sleepNudgeEnabled, isTrue);
+    expect(s.sleepNudgeMinutes, 1200);
     expect((await db.select(db.categories).get()).single.name, 'Food');
     expect(await db.select(db.stocks).get(), isEmpty); // new tables exist
     expect(await db.select(db.trades).get(), isEmpty);

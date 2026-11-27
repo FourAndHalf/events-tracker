@@ -11,8 +11,8 @@ import '../reading/reading_repository.dart';
 import '../sleep/sleep_repository.dart';
 import 'nudges.dart';
 
-/// Keeps the 7 PM reading and 8 PM sleep nudges planned [nudgeHorizonDays]
-/// ahead. Any change to books, sessions, quotes, sleep or settings replans
+/// Keeps the evening reading and sleep nudges planned [nudgeHorizonDays]
+/// ahead, at the times and targets in the settings. Any change to books, sessions, quotes, sleep or settings replans
 /// them, and so does coming back to the app (so a new day is picked up).
 final nudgeSchedulerProvider = Provider<void>((ref) {
   final listener = AppLifecycleListener(onResume: ref.invalidateSelf);
@@ -50,29 +50,35 @@ final nudgeSchedulerProvider = Provider<void>((ref) {
       ?.title;
 
   final plan = [
-    ...planReadNudges(
-      now: now,
-      sessions: sessionStats(sessions, now),
-      quotes: [
-        for (final n in notes)
-          if (n.isQuote && byId[n.bookId] != null)
-            (
-              text: n.body,
-              book: byId[n.bookId]!.title,
-              author: byId[n.bookId]!.author,
-            ),
-      ],
-      currentBook: current,
-    ),
-    ...planSleepNudges(
-      now: now,
-      nights: [
-        for (final s in sleep)
-          if (s.wakeAt != null) (sleepAt: s.sleepAt, wakeAt: s.wakeAt!),
-      ],
-      goalMinutes: settings.sleepGoalMinutes,
-      targetBedtimeMinutes: settings.targetBedtimeMinutes,
-    ),
+    if (settings.readNudgeEnabled)
+      ...planReadNudges(
+        now: now,
+        sessions: sessionStats(sessions, now),
+        quotes: [
+          for (final n in notes)
+            if (n.isQuote && byId[n.bookId] != null)
+              (
+                text: n.body,
+                book: byId[n.bookId]!.title,
+                author: byId[n.bookId]!.author,
+              ),
+        ],
+        currentBook: current,
+        atMinutes: settings.readNudgeMinutes,
+        pageGoal: settings.readNudgePages,
+        minuteGoal: settings.readNudgeGoalMinutes,
+      ),
+    if (settings.sleepNudgeEnabled)
+      ...planSleepNudges(
+        now: now,
+        nights: [
+          for (final s in sleep)
+            if (s.wakeAt != null) (sleepAt: s.sleepAt, wakeAt: s.wakeAt!),
+        ],
+        goalMinutes: settings.sleepGoalMinutes,
+        targetBedtimeMinutes: settings.targetBedtimeMinutes,
+        atMinutes: settings.sleepNudgeMinutes,
+      ),
   ];
   final notifier = ref.read(reportNotifierProvider);
   unawaited(() async {
