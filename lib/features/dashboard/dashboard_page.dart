@@ -34,14 +34,14 @@ class DashboardPage extends StatelessWidget {
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    // The date as a small muted line above the greeting.
                     children: [
-                      Text(greetingFor(now), style: text.headlineMedium),
                       Text(
                         DateFormat('EEEE d MMMM').format(now),
-                        style: text.bodyMedium?.copyWith(
-                          color: context.pearl.muted,
-                        ),
+                        style: text.labelMedium,
                       ),
+                      const SizedBox(height: 2),
+                      Text(greetingFor(now), style: text.headlineMedium),
                     ],
                   ),
                 ),

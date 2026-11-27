@@ -17,13 +17,13 @@ class AppShell extends StatelessWidget {
     final i = shell.currentIndex;
     return Scaffold(
       body: shell,
-      // Frosted bar: translucent surface over a blur, with a top hairline.
+      // Quiet bar: the canvas itself over a blur, with a top hairline.
       bottomNavigationBar: ClipRect(
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: c.module.withValues(alpha: 0.78),
+              color: c.canvas.withValues(alpha: 0.9),
               border: Border(top: BorderSide(color: c.hairline)),
             ),
             child: SafeArea(
@@ -75,7 +75,7 @@ class _Tab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.pearl;
-    final color = selected ? c.onAnchor : c.muted;
+    final color = selected ? c.ink : c.muted;
     return Expanded(
       child: Semantics(
         selected: selected,
@@ -89,7 +89,7 @@ class _Tab extends StatelessWidget {
             height: 48,
             decoration: ShapeDecoration(
               shape: const StadiumBorder(),
-              color: selected ? c.anchor : Colors.transparent,
+              color: selected ? c.dotEmpty : Colors.transparent,
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -98,8 +98,10 @@ class _Tab extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   label,
-                  style: Theme.of(context).textTheme.labelLarge
-                      ?.copyWith(color: color),
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: color,
+                    fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                  ),
                 ),
               ],
             ),

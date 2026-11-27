@@ -102,9 +102,16 @@ class MemoryCard extends ConsumerWidget {
           ],
           if (memory != null) ...[
             const SizedBox(height: 12),
+            // Set off by a hairline, not boxed, so the card stays one level
+            // deep.
             InkWell(
               onTap: () => context.push('/memories/event/${memory.id}'),
-              child: InnerPanel(
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.only(top: 12),
+                decoration: BoxDecoration(
+                  border: Border(top: BorderSide(color: context.pearl.divider)),
+                ),
                 child: Row(
                   children: [
                     if (memoryCover != null) ...[

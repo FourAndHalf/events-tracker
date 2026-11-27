@@ -5,8 +5,9 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import '../theme/pearl_colors.dart';
 
-/// A gently raised tile on the canvas: module surface, a light top-left edge
-/// and a soft two-layer shadow. [large] uses the xl radius for hero modules.
+/// A tile on the canvas: module surface on a hairline and, in light mode,
+/// one wide, faint shadow (dark uses the hairline alone). [large] uses the xl
+/// radius for hero modules.
 class Module extends StatelessWidget {
   const Module({
     super.key,
@@ -28,6 +29,7 @@ class Module extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.pearl;
+    final dark = Theme.of(context).brightness == Brightness.dark;
     final radius = BorderRadius.circular(
       large ? Pearl.radiusXl : Pearl.radiusLg,
     );
@@ -37,18 +39,20 @@ class Module extends StatelessWidget {
         gradient: gradient,
         borderRadius: radius,
         border: Border.all(color: c.highlight),
-        boxShadow: [
-          BoxShadow(
-            color: c.shadow.withValues(alpha: 0.04),
-            offset: const Offset(0, 1),
-            blurRadius: 2,
-          ),
-          BoxShadow(
-            color: c.shadow.withValues(alpha: 0.06),
-            offset: const Offset(0, 8),
-            blurRadius: 24,
-          ),
-        ],
+        boxShadow: dark
+            ? null
+            : [
+                BoxShadow(
+                  color: c.shadow.withValues(alpha: 0.03),
+                  offset: const Offset(0, 1),
+                  blurRadius: 1,
+                ),
+                BoxShadow(
+                  color: c.shadow.withValues(alpha: 0.04),
+                  offset: const Offset(0, 12),
+                  blurRadius: 32,
+                ),
+              ],
       ),
       child: Material(
         type: MaterialType.transparency,
@@ -61,29 +65,6 @@ class Module extends StatelessWidget {
       ),
     );
   }
-}
-
-/// A module inside a module: one tone darker, no shadow.
-class InnerPanel extends StatelessWidget {
-  const InnerPanel({
-    super.key,
-    required this.child,
-    this.padding = const EdgeInsets.all(12),
-  });
-
-  final Widget child;
-  final EdgeInsetsGeometry padding;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: double.infinity,
-    padding: padding,
-    decoration: BoxDecoration(
-      color: context.pearl.inner,
-      borderRadius: BorderRadius.circular(Pearl.radiusMd),
-    ),
-    child: child,
-  );
 }
 
 /// Module title in headline-md with an optional muted subtitle and a trailing
@@ -264,7 +245,7 @@ class PearlIconButton extends StatelessWidget {
 
 enum BadgeTone { neutral, positive, negative, warning, info, champagne, dark }
 
-/// 22px status pill: container colour plus text colour from the semantic set.
+/// 24px status pill: container colour plus text colour from the semantic set.
 class StatusBadge extends StatelessWidget {
   const StatusBadge({
     super.key,
@@ -290,11 +271,11 @@ class StatusBadge extends StatelessWidget {
       BadgeTone.dark => (c.anchor, c.onAnchor),
     };
     return Container(
-      height: 22,
-      padding: const EdgeInsets.symmetric(horizontal: 8),
+      height: 24,
+      padding: const EdgeInsets.symmetric(horizontal: 9),
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: BorderRadius.circular(Pearl.radiusSm),
+        borderRadius: BorderRadius.circular(999),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -303,7 +284,17 @@ class StatusBadge extends StatelessWidget {
             Icon(icon, size: 12, color: fg),
             const SizedBox(width: 4),
           ],
-          Text(label, style: PearlType.metricDelta.copyWith(color: fg)),
+          Text(
+            label,
+            style: TextStyle(
+              fontFamily: PearlType.family,
+              fontSize: 12,
+              height: 16 / 12,
+              fontWeight: FontWeight.w600,
+              fontFeatures: const [FontFeature.tabularFigures()],
+              color: fg,
+            ),
+          ),
         ],
       ),
     );
