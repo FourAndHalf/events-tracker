@@ -48,7 +48,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'tracker'));
 
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -102,6 +102,14 @@ class AppDatabase extends _$AppDatabase {
       if (from < 9) {
         // Older upgrades just created the table with this column.
         if (from >= 3) await m.addColumn(readingNotes, readingNotes.pinned);
+      }
+      if (from < 10) {
+        await m.addColumn(settings, settings.readNudgeEnabled);
+        await m.addColumn(settings, settings.readNudgeMinutes);
+        await m.addColumn(settings, settings.readNudgePages);
+        await m.addColumn(settings, settings.readNudgeGoalMinutes);
+        await m.addColumn(settings, settings.sleepNudgeEnabled);
+        await m.addColumn(settings, settings.sleepNudgeMinutes);
       }
     },
   );

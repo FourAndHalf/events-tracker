@@ -22,6 +22,12 @@ Setting settings({
   expenseReminderEnabled: exp,
   expenseReminderMinutes: expAt,
   dailyPageGoal: 25,
+  readNudgeEnabled: true,
+  readNudgeMinutes: 1140,
+  readNudgePages: 20,
+  readNudgeGoalMinutes: 60,
+  sleepNudgeEnabled: true,
+  sleepNudgeMinutes: 1200,
 );
 
 Tracker tracker(

@@ -73,6 +73,20 @@ void main() {
       }
     });
 
+    test('custom time and targets are used', () {
+      final plan = planReadNudges(
+        now: now,
+        sessions: [_read(DateTime(2026, 11, 9, 21), pages: 25, minutes: 40)],
+        quotes: _quotes,
+        atMinutes: 21 * 60 + 30,
+        pageGoal: 30,
+        minuteGoal: 45,
+      );
+      expect(plan.first.when, DateTime(2026, 11, 10, 21, 30));
+      // 25 pages / 40 min misses 30 pages / 45 min, so no quote.
+      expect(plan.first.body, isNot(contains('“')));
+    });
+
     test('a hit with no saved quotes still congratulates', () {
       final plan = planReadNudges(
         now: now,
@@ -115,6 +129,17 @@ void main() {
       expect(today.id, lessThan(nudgeIdEnd));
       expect(today.body, contains('6h 30m'));
       expect(today.route, '/sleep');
+    });
+
+    test('custom sleep nudge time is used', () {
+      final plan = planSleepNudges(
+        now: now,
+        nights: const [],
+        goalMinutes: goal,
+        targetBedtimeMinutes: bedtime,
+        atMinutes: 21 * 60,
+      );
+      expect(plan.first.when, DateTime(2026, 11, 10, 21));
     });
 
     test('nothing tonight when last night met the goal', () {

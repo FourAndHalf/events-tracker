@@ -14,12 +14,11 @@ const nudgeIdEnd = 3200;
 /// opens or reading / sleep data changes, so they keep going indefinitely.
 const nudgeHorizonDays = 30;
 
-const readNudgeMinutes = 19 * 60; // 7 PM
-const sleepNudgeMinutes = 20 * 60; // 8 PM
-
-/// The day before counts as read if either target is met.
-const readPageTarget = 20;
-const readTimeTarget = Duration(hours: 1);
+/// Defaults, matching the settings columns.
+const defaultReadNudgeMinutes = 19 * 60; // 7 PM
+const defaultSleepNudgeMinutes = 20 * 60; // 8 PM
+const defaultReadNudgePages = 20;
+const defaultReadNudgeGoalMinutes = 60;
 
 class Nudge {
   const Nudge({
@@ -53,29 +52,49 @@ DateTime _at(DateTime day, int minutes) =>
 DateTime _addDays(DateTime day, int n) =>
     DateTime(day.year, day.month, day.day + n);
 
-/// True when [day] met the reading target.
-bool readEnough(int pages, Duration time) =>
-    pages >= readPageTarget || time >= readTimeTarget;
+/// A day counts as read if it reaches either [pageGoal] pages or
+/// [minuteGoal] minutes.
+bool readEnough(
+  int pages,
+  Duration time, {
+  int pageGoal = defaultReadNudgePages,
+  int minuteGoal = defaultReadNudgeGoalMinutes,
+}) => pages >= pageGoal || time.inMinutes >= minuteGoal;
 
-/// At 7 PM each day: a quote from your shelf if you read enough the day
-/// before, otherwise a nudge that names what you read and what you're reading.
+/// "an hour", "45 min", "1h 30m".
+String _span(int minutes) => minutes == 60
+    ? 'an hour'
+    : minutes < 60
+    ? '$minutes min'
+    : formatDuration(Duration(minutes: minutes));
+
+/// At [atMinutes] each day: a quote from your shelf if you read enough the
+/// day before, otherwise a nudge that names what you read and your book.
 List<Nudge> planReadNudges({
   required DateTime now,
   required Iterable<SessionStat> sessions,
   required List<SavedQuote> quotes,
   String? currentBook,
+  int atMinutes = defaultReadNudgeMinutes,
+  int pageGoal = defaultReadNudgePages,
+  int minuteGoal = defaultReadNudgeGoalMinutes,
 }) {
   final pages = pagesPerDay(sessions);
   final time = timePerDay(sessions);
   int pagesOn(DateTime d) => pages[dayOf(d)] ?? 0;
   Duration timeOn(DateTime d) => time[dayOf(d)] ?? Duration.zero;
-  bool met(DateTime d) => readEnough(pagesOn(d), timeOn(d));
+  bool met(DateTime d) => readEnough(
+    pagesOn(d),
+    timeOn(d),
+    pageGoal: pageGoal,
+    minuteGoal: minuteGoal,
+  );
 
   final today = dayOf(now);
   final out = <Nudge>[];
   for (var i = 0; i < nudgeHorizonDays; i++) {
     final day = _addDays(today, i);
-    final when = _at(day, readNudgeMinutes);
+    final when = _at(day, atMinutes);
     if (!when.isAfter(now)) continue;
     final before = _addDays(day, -1);
     final n = _dayNumber(day);
@@ -115,6 +134,8 @@ List<Nudge> planReadNudges({
       minutes: timeOn(before).inMinutes,
       missed: missed,
       book: currentBook,
+      pageGoal: pageGoal,
+      minuteGoal: minuteGoal,
     );
     out.add(
       Nudge(
@@ -143,20 +164,20 @@ const _readWins = [
   required int minutes,
   required int missed,
   String? book,
+  required int pageGoal,
+  required int minuteGoal,
 }) {
   final what = book ?? 'your book';
+  final span = _span(minuteGoal);
   final did = pages == 0 && minutes == 0
       ? 'You didn\'t read yesterday'
       : 'Yesterday was $pages ${pages == 1 ? 'page' : 'pages'} in $minutes min';
   final streak = missed > 1 ? ' That\'s $missed days under your goal.' : '';
   final options = <(String, String)>[
+    ('Time to read', '$did.$streak Open $what for $pageGoal pages tonight.'),
     (
-      'Time to read',
-      '$did.$streak Open $what for $readPageTarget pages tonight.',
-    ),
-    (
-      '$readPageTarget pages tonight?',
-      '$did. Just $readPageTarget pages or an hour gets you back on track.$streak',
+      '$pageGoal pages tonight?',
+      '$did. Just $pageGoal pages or $span gets you back on track.$streak',
     ),
     (
       'Your book is waiting',
@@ -164,9 +185,9 @@ const _readWins = [
     ),
     (
       'Put the phone down',
-      'Swap the scrolling for $what. One hour, that\'s all.$streak',
+      'Swap the scrolling for $what. Just $span, that\'s all.$streak',
     ),
-    ('An hour for you', '$did.$streak Give $what the next hour.'),
+    ('Time for you', '$did.$streak Give $what the next $span.'),
     (
       'Pick up where you left off',
       '$did. A few pages now beats none at all.$streak',
@@ -174,7 +195,7 @@ const _readWins = [
     ('Reading check-in', '$did.$streak Make tonight count with $what.'),
     (
       'Don\'t break the habit',
-      '$did.$streak Twenty pages is about half an hour.',
+      '$did.$streak $pageGoal pages or $span, whichever comes first.',
     ),
   ];
   return options[n % options.length];
@@ -191,13 +212,14 @@ Duration sleptEndingOn(Iterable<Night> nights, DateTime day) {
   return total;
 }
 
-/// At 8 PM each day: if last night (sleep that ended that morning) fell short
+/// At [atMinutes] each day: if last night (sleep that ended that morning) fell short
 /// of the goal, a firm nudge to rest; nothing when the goal was met.
 List<Nudge> planSleepNudges({
   required DateTime now,
   required Iterable<Night> nights,
   required int goalMinutes,
   required int targetBedtimeMinutes,
+  int atMinutes = defaultSleepNudgeMinutes,
 }) {
   final today = dayOf(now);
   final goal = Duration(minutes: goalMinutes);
@@ -207,7 +229,7 @@ List<Nudge> planSleepNudges({
   final out = <Nudge>[];
   for (var i = 0; i < nudgeHorizonDays; i++) {
     final day = _addDays(today, i);
-    final when = _at(day, sleepNudgeMinutes);
+    final when = _at(day, atMinutes);
     if (!when.isAfter(now) || !short(day)) continue;
     var missed = 1;
     while (missed < 30 && short(_addDays(day, -missed))) {

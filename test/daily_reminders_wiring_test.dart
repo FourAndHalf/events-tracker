@@ -111,6 +111,40 @@ void main() {
     await tester.runAsync(db.close);
   });
 
+  testWidgets('turning the nudges off schedules none', (tester) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    await tester.runAsync(
+      () => updateSettings(
+        db,
+        const SettingsCompanion(
+          readNudgeEnabled: Value(false),
+          sleepNudgeEnabled: Value(false),
+        ),
+      ),
+    );
+    final n = FakeNotifier();
+    appRouter.go('/');
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          reportNotifierProvider.overrideWithValue(n),
+        ],
+        child: const TrackerApp(),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 2));
+    await _settle(tester);
+    await _settle(tester);
+
+    expect(n.cancelled, contains((readNudgeIdBase, nudgeIdEnd)));
+    expect(n.nudges, isEmpty);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.runAsync(db.close);
+  });
+
   testWidgets('reminders page toggles the bedtime reminder', (tester) async {
     final db = AppDatabase(NativeDatabase.memory());
     await tester.runAsync(() => db.select(db.settings).get());
@@ -133,6 +167,35 @@ void main() {
     expect(find.textContaining('Every day at'), findsOneWidget);
     final s = await tester.runAsync(() => (db.select(db.settings)).getSingle());
     expect(s!.bedtimeReminderEnabled, isTrue);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.runAsync(db.close);
+  });
+
+  testWidgets('reminders page turns the reading nudge off', (tester) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    await tester.runAsync(() => db.select(db.settings).get());
+    appRouter.go('/settings/reminders');
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          reportNotifierProvider.overrideWithValue(FakeNotifier()),
+        ],
+        child: const TrackerApp(),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 2));
+    await _settle(tester);
+    expect(find.text('Enough pages'), findsOneWidget);
+    await tester.ensureVisible(find.text('Reading nudge'));
+    await tester.tap(find.text('Reading nudge'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await _settle(tester);
+    expect(find.text('Enough pages'), findsNothing);
+    final s = await tester.runAsync(() => (db.select(db.settings)).getSingle());
+    expect(s!.readNudgeEnabled, isFalse);
 
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(milliseconds: 100));
