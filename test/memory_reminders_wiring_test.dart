@@ -47,6 +47,14 @@ class FakeNotifier implements ReportNotifier {
     route: route,
   ));
   @override
+  Future<void> scheduleNudge({
+    required int id,
+    required DateTime when,
+    required String title,
+    required String body,
+    required String route,
+  }) async {}
+  @override
   Future<void> cancelRange(int from, int to) async =>
       cancelledRanges.add((from, to));
 }

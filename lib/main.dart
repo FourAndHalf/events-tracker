@@ -6,6 +6,7 @@ import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/splash_overlay.dart';
 import 'features/memories/reminder_scheduler.dart';
+import 'features/settings/nudge_scheduler.dart';
 import 'features/settings/reminders_scheduler.dart';
 import 'features/widget/widget_bridge.dart';
 
@@ -22,6 +23,7 @@ class TrackerApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(memoryReminderSchedulerProvider);
     ref.watch(dailyReminderSchedulerProvider);
+    ref.watch(nudgeSchedulerProvider);
     return MaterialApp.router(
       title: 'Events',
       theme: pearlLightTheme,
