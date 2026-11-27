@@ -27,6 +27,15 @@ abstract class ReportNotifier {
     required String route,
   });
 
+  /// Schedules one daily-nudge notification whose text expands in full.
+  Future<void> scheduleNudge({
+    required int id,
+    required DateTime when,
+    required String title,
+    required String body,
+    required String route,
+  });
+
   /// Cancels every pending notification whose id is in [from, to).
   Future<void> cancelRange(int from, int to);
 
@@ -141,6 +150,39 @@ class LocalReportNotifier implements ReportNotifier {
       );
     } catch (e) {
       debugPrint('Could not schedule daily reminder $id: $e');
+    }
+  }
+
+  @override
+  Future<void> scheduleNudge({
+    required int id,
+    required DateTime when,
+    required String title,
+    required String body,
+    required String route,
+  }) async {
+    if (!_ready) return;
+    try {
+      await _plugin.zonedSchedule(
+        id: id,
+        title: title,
+        body: body,
+        scheduledDate: tz.TZDateTime.from(when, tz.local),
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(
+            'daily_nudges',
+            'Daily nudges',
+            channelDescription:
+                'Reading and sleep check-ins, and quotes from your books',
+            importance: Importance.defaultImportance,
+            styleInformation: BigTextStyleInformation(body),
+          ),
+        ),
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        payload: route,
+      );
+    } catch (e) {
+      debugPrint('Could not schedule nudge $id: $e');
     }
   }
 
